@@ -25,8 +25,8 @@ jobs:
       - name: Build visual-only preview
         run: |
           mkdir -p _site
-          sed 's#<meta name="nexzon-preview" content="server">#<meta name="nexzon-preview" content="static">#' index.html > _site/index.html
-          cp -R assets _site/assets
+          sed 's#<meta name="nexzon-preview" content="server">#<meta name="nexzon-preview" content="static">#' nexzon/index.html > _site/index.html
+          cp -R nexzon/assets _site/assets
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
