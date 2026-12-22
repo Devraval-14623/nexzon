@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: nexzon-app
+    runtime: node
+    plan: starter
+    rootDir: nexzon
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: nexzon-enquiries
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY_HTTPS
+        value: "true"
+      - key: DATA_DIR
+        value: /var/data/private
+      - key: DATA_ENCRYPTION_KEY
+        sync: false

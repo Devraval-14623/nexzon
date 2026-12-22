@@ -15,6 +15,14 @@ Open `http://127.0.0.1:3000`. `npm start` also works where npm is available. New
 The supplied Nexzon 3D mark and wordmark are served as local PNG assets from `assets/`.
 The GitHub Pages deployment is a visual-only preview; chat and project enquiries remain available only when running the Node.js server.
 
+## Deploy the functional site
+
+The `render.yaml` Blueprint deploys the Node.js site with a persistent disk for encrypted enquiries. In Render, create a new Blueprint from this repository and set `DATA_ENCRYPTION_KEY` to a base64-encoded 32-byte key generated with the command below. Keep the key in Render's environment settings; do not commit it. The site uses Render's HTTPS origin automatically, while GitHub Pages remains a visual-only preview.
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+```
+
 ## Configure before public launch
 
 - Set `DATA_DIR` to a persistent, private directory on the host. Back up and delete enquiries according to a retention policy.

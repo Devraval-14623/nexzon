@@ -58,6 +58,56 @@ test("serves the supplied Nexzon logo artwork as PNG assets", async (t) => {
   }
 });
 
+test("uses Render's public origin and the configured persistent data directory", async (t) => {
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "nexzon-render-test-"));
+  const previousEnvironment = {
+    DATA_DIR: process.env.DATA_DIR,
+    DATA_ENCRYPTION_KEY: process.env.DATA_ENCRYPTION_KEY,
+    RENDER_EXTERNAL_URL: process.env.RENDER_EXTERNAL_URL
+  };
+  process.env.DATA_DIR = dataDir;
+  process.env.DATA_ENCRYPTION_KEY = crypto.randomBytes(32).toString("base64");
+  process.env.RENDER_EXTERNAL_URL = "https://nexzon-app.onrender.com";
+
+  const server = createAppServer();
+  t.after(async () => {
+    if (server.listening) {
+      await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+    }
+    await fs.rm(dataDir, { recursive: true, force: true });
+    for (const [key, value] of Object.entries(previousEnvironment)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+
+  const response = await fetch(`${baseUrl}/api/enquiries`, {
+    method: "POST",
+    headers: {
+      Origin: process.env.RENDER_EXTERNAL_URL,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: "Render Example",
+      contact: "render@example.com",
+      service: "Business website",
+      details: "Hosted enquiry",
+      consent: true
+    })
+  });
+  const saved = await fs.readFile(path.join(dataDir, "enquiries.ndjson"), "utf8");
+  const record = JSON.parse(saved.trim());
+
+  assert.equal(response.status, 201);
+  assert.equal(record.algorithm, "aes-256-gcm");
+  assert.doesNotMatch(saved, /render@example\.com/);
+});
+
 test("stores a validated enquiry without storing honeypot submissions", async (t) => {
   const encryptionKey = crypto.randomBytes(32);
   const { baseUrl, dataDir } = await startTestServer(t, { encryptionKey });

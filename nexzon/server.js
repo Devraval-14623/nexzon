@@ -174,7 +174,7 @@ function splitConfigList(value) {
 
 function createAppServer(options = {}) {
   const root = path.resolve(options.root || __dirname);
-  const dataDir = path.resolve(options.dataDir || path.join(root, "private-data"));
+  const dataDir = path.resolve(options.dataDir || process.env.DATA_DIR || path.join(root, "private-data"));
   const enquiryPath = path.join(dataDir, "enquiries.ndjson");
   const configuredKey = options.encryptionKey || process.env.DATA_ENCRYPTION_KEY || "";
   const encryptionKey = configuredKey
@@ -186,7 +186,7 @@ function createAppServer(options = {}) {
   )) {
     throw new Error("DATA_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
   }
-  const publicOrigin = options.publicOrigin || process.env.PUBLIC_ORIGIN || "";
+  const publicOrigin = options.publicOrigin || process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL || "";
   const allowedOrigins = new Set(splitConfigList(options.allowedOrigins || process.env.ALLOWED_ORIGINS || ""));
   if (publicOrigin) allowedOrigins.add(publicOrigin);
   const trustedProxyIps = new Set(splitConfigList(options.trustedProxyIps || process.env.TRUSTED_PROXY_IPS || ""));
@@ -410,6 +410,7 @@ function createListener() {
   const hasCert = Boolean(certPath);
   const trustProxyHttps = process.env.TRUST_PROXY_HTTPS === "true";
   const production = process.env.NODE_ENV === "production";
+  const publicOrigin = process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL || "";
 
   if (hasKey !== hasCert) {
     throw new Error("Set both TLS_KEY_PATH and TLS_CERT_PATH to enable HTTPS.");
@@ -417,11 +418,11 @@ function createListener() {
   if (production && !hasKey && !trustProxyHttps) {
     throw new Error("Production requires TLS certificates or TRUST_PROXY_HTTPS=true behind a trusted HTTPS proxy.");
   }
-  if (trustProxyHttps && production && !process.env.PUBLIC_ORIGIN) {
-    throw new Error("Set PUBLIC_ORIGIN to the HTTPS website origin when TLS terminates at a proxy.");
+  if (trustProxyHttps && production && !publicOrigin) {
+    throw new Error("Set PUBLIC_ORIGIN or use a host that provides RENDER_EXTERNAL_URL when TLS terminates at a proxy.");
   }
-  if (trustProxyHttps && production && !process.env.PUBLIC_ORIGIN.startsWith("https://")) {
-    throw new Error("PUBLIC_ORIGIN must use HTTPS in production.");
+  if (trustProxyHttps && production && !publicOrigin.startsWith("https://")) {
+    throw new Error("The public website origin must use HTTPS in production.");
   }
   if (production) {
     const key = Buffer.from(process.env.DATA_ENCRYPTION_KEY || "", "base64");
