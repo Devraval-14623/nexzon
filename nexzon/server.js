@@ -17,6 +17,11 @@ const SERVICES = new Set([
   "Not sure yet"
 ]);
 
+const PUBLIC_ASSETS = new Map([
+  ["/assets/nexzon-mark.png", { file: "nexzon-mark.png", contentType: "image/png" }],
+  ["/assets/nexzon-wordmark.png", { file: "nexzon-wordmark.png", contentType: "image/png" }]
+]);
+
 const MAX_BODY_BYTES = 12 * 1024;
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 
@@ -303,6 +308,23 @@ function createAppServer(options = {}) {
 
     if (req.method === "GET" && requestUrl.pathname === "/api/health") {
       jsonResponse(res, 200, { status: "ok" });
+      return;
+    }
+
+    const asset = req.method === "GET" ? PUBLIC_ASSETS.get(requestUrl.pathname) : null;
+    if (asset) {
+      try {
+        const image = await fs.promises.readFile(path.join(root, "assets", asset.file));
+        res.writeHead(200, {
+          "Content-Type": asset.contentType,
+          "Cache-Control": "public, max-age=3600",
+          "Content-Length": image.length
+        });
+        res.end(image);
+      } catch (error) {
+        console.error("Brand asset could not be read:", error.code || "unknown error");
+        jsonResponse(res, 500, { error: "The website is temporarily unavailable." });
+      }
       return;
     }
 

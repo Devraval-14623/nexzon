@@ -12,6 +12,8 @@ node server.js
 ```
 
 Open `http://127.0.0.1:3000`. `npm start` also works where npm is available. New project enquiries are written to `private-data/enquiries.ndjson`, which is not exposed by the web server. Set `DATA_ENCRYPTION_KEY` to a base64-encoded 32-byte key to encrypt every stored enquiry with AES-256-GCM. Without that key, local-development enquiries are plain JSON; production startup refuses to run without the key. The chat endpoint answers from a small set of built-in topics and does not store messages or call an external AI service.
+The supplied Nexzon 3D mark and wordmark are served as local PNG assets from `assets/`.
+The GitHub Pages deployment is a visual-only preview; chat and project enquiries remain available only when running the Node.js server.
 
 ## Configure before public launch
 

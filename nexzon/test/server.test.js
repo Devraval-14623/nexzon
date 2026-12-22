@@ -42,6 +42,22 @@ test("serves nonce-protected HTML and security headers", async (t) => {
   assert.equal(html.split(`nonce="${nonce}"`).length - 1, 2);
 });
 
+test("serves the supplied Nexzon logo artwork as PNG assets", async (t) => {
+  const { baseUrl } = await startTestServer(t);
+  const assets = ["nexzon-mark.png", "nexzon-wordmark.png"];
+
+  for (const filename of assets) {
+    const response = await fetch(`${baseUrl}/assets/${filename}`);
+    const actual = Buffer.from(await response.arrayBuffer());
+    const expected = await fs.readFile(path.join(__dirname, "..", "assets", filename));
+
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "image/png");
+    assert.equal(response.headers.get("cache-control"), "public, max-age=3600");
+    assert.deepEqual(actual, expected);
+  }
+});
+
 test("stores a validated enquiry without storing honeypot submissions", async (t) => {
   const encryptionKey = crypto.randomBytes(32);
   const { baseUrl, dataDir } = await startTestServer(t, { encryptionKey });
