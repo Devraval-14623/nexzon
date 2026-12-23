@@ -526,7 +526,8 @@
 
   <script nonce="__CSP_NONCE__">
     (() => {
-      const staticPreview = document.querySelector('meta[name="nexzon-preview"]').content === "static";
+      const staticPreview = document.querySelector('meta[name="nexzon-preview"]').content === "static" ||
+        window.location.hostname.endsWith(".github.io");
       if (staticPreview) {
         document.body.classList.add("static-preview");
         document.querySelectorAll(".preview-notice").forEach((notice) => {

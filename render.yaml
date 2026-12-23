@@ -3,7 +3,6 @@ services:
     name: nexzon-app
     runtime: node
     plan: starter
-    rootDir: nexzon
     buildCommand: npm install --omit=dev
     startCommand: npm start
     healthCheckPath: /api/health
