@@ -17,8 +17,8 @@
       --white: #111824;
       --line: rgba(165, 181, 207, .14);
       --navy: #080b0c;
-      --cyan: #2c99d6;
-      --blue: #2c99d6;
+      --cyan: #6ec1ee;
+      --blue: #6ec1ee;
       --cocoa: #3c1b12;
       --butter-yellow: #ffe07a;
       --violet: #c09aff;
@@ -30,7 +30,7 @@
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background-color: var(--paper); background-image: radial-gradient(ellipse at 4% 12%, rgba(44,153,214,.24), transparent 34%), radial-gradient(ellipse at 96% 58%, rgba(60,27,18,.72), transparent 36%), radial-gradient(ellipse at 52% 94%, rgba(255,224,122,.11), transparent 38%); line-height: 1.55; }
+    body { margin: 0; color: var(--ink); background-color: var(--paper); background-image: radial-gradient(ellipse at 4% 12%, rgba(110,193,238,.24), transparent 34%), radial-gradient(ellipse at 96% 58%, rgba(60,27,18,.72), transparent 36%), radial-gradient(ellipse at 52% 94%, rgba(255,224,122,.11), transparent 38%); line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
@@ -44,7 +44,7 @@
     .section-heading h2 { margin: 14px 0 12px; font-size: clamp(2.2rem, 5vw, 4.1rem); line-height: 1.02; letter-spacing: -.055em; }
     .section-heading p { max-width: 610px; margin: 0; color: var(--muted); font-size: 1.06rem; }
     .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(110deg, var(--blue), var(--butter-yellow)); color: #24140e; font-size: .91rem; font-weight: 760; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(44,153,214,.23), 0 8px 26px rgba(255,224,122,.15); }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(110,193,238,.23), 0 8px 26px rgba(255,224,122,.15); }
     .button.light { background: #e9f4f3; color: #101821; }
     .button.outline { background: transparent; color: var(--ink); border-color: rgba(165, 181, 207, .3); }
     .button .arrow { font-size: 1.1em; }
@@ -59,10 +59,10 @@
     .nav-cta { min-height: 43px; padding-inline: 17px; font-size: .82rem; }
     .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid #3b4442; border-radius: 50%; background: transparent; color: white; font-size: 1.25rem; }
 
-    .hero { position: relative; overflow: hidden; padding: 88px 0 48px; background: radial-gradient(ellipse at 8% 44%, rgba(44,153,214,.25), transparent 40%), radial-gradient(ellipse at 96% 20%, rgba(255,224,122,.15), transparent 38%), linear-gradient(115deg, #100c0b 0%, #100d0d 58%, #1c110e 100%); color: white; }
+    .hero { position: relative; overflow: hidden; padding: 88px 0 48px; background: radial-gradient(ellipse at 8% 44%, rgba(110,193,238,.25), transparent 40%), radial-gradient(ellipse at 96% 20%, rgba(255,224,122,.15), transparent 38%), linear-gradient(115deg, #100c0b 0%, #100d0d 58%, #1c110e 100%); color: white; }
     .hero::before, .hero::after { position: absolute; z-index: 0; content: ""; border-radius: 50%; filter: blur(1px); pointer-events: none; }
     .hero::before { width: 650px; height: 650px; right: -220px; top: -320px; background: radial-gradient(circle, rgba(255,224,122,.2), transparent 68%); }
-    .hero::after { width: 480px; height: 480px; left: 32%; bottom: -410px; background: radial-gradient(circle, rgba(44,153,214,.22), transparent 70%); }
+    .hero::after { width: 480px; height: 480px; left: 32%; bottom: -410px; background: radial-gradient(circle, rgba(110,193,238,.22), transparent 70%); }
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 64px; }
     .hero .eyebrow { color: #a7b0c0; }
     .hero h1 { max-width: 670px; margin: 23px 0 20px; font-size: clamp(3rem, 6.7vw, 6rem); font-weight: 680; line-height: .96; letter-spacing: -.075em; }
@@ -73,18 +73,23 @@
     .hero .button.outline { border-color: #434a59; background: transparent; color: white; }
     .hero-note { display: flex; align-items: center; gap: 10px; color: #aeb6c4; font-size: .82rem; }
     .hero-note b { color: var(--lime); font-size: 1.05rem; }
+    .hero-note[hidden] { display: none; }
     .showcase { position: relative; min-height: 405px; display: grid; place-items: center; perspective: 1000px; transform-style: preserve-3d; isolation: isolate; }
-    .showcase::before, .showcase::after { position: absolute; z-index: -1; width: min(88%, 430px); aspect-ratio: 1; border: 1px solid rgba(159,224,205,.08); border-radius: 50%; content: ""; transform: rotateX(68deg) rotateZ(-20deg); }
-    .showcase::after { width: min(73%, 340px); border-color: rgba(159,224,205,.13); transform: rotateX(68deg) rotateZ(25deg); }
-    .showcase-glow { position: absolute; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(105,187,162,.2), rgba(52,106,98,.1) 48%, transparent 72%); filter: blur(12px); animation: glow-breathe 7s ease-in-out infinite alternate; }
-    .showcase-logo { position: relative; z-index: 1; width: min(380px, 84%); transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; filter: drop-shadow(0 28px 34px rgba(0,0,0,.48)) drop-shadow(0 0 34px rgba(84, 224, 204, .18)); animation: mark-float 6s ease-in-out infinite; will-change: transform; }
+    .showcase::before, .showcase::after { position: absolute; z-index: -1; width: min(88%, 430px); aspect-ratio: 1; border: 1px solid rgba(110,193,238,.1); border-radius: 50%; content: ""; transform: rotateX(68deg) rotateZ(-20deg); }
+    .showcase::after { width: min(73%, 340px); border-color: rgba(255,224,122,.14); transform: rotateX(68deg) rotateZ(25deg); }
+    .showcase-glow { position: absolute; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(110,193,238,.2), rgba(60,27,18,.18) 48%, transparent 72%); filter: blur(12px); animation: glow-breathe 7s ease-in-out infinite alternate; }
+    .showcase-logo { position: relative; z-index: 1; width: min(380px, 84%); transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; filter: drop-shadow(0 28px 34px rgba(0,0,0,.48)) drop-shadow(0 0 34px rgba(110,193,238,.18)); animation: mark-float 6s ease-in-out infinite; will-change: transform; }
     .project-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.16); border-radius: 15px; background: rgba(18,25,25,.76); box-shadow: 0 18px 45px rgba(0,0,0,.32); backdrop-filter: blur(14px); transform: translateZ(45px); animation: card-float 6s ease-in-out infinite; }
+    .zero-gravity .project-card, .zero-gravity .service { cursor: grab; transition: border-color .22s ease, box-shadow .22s ease; }
+    .zero-gravity .project-card { transform: translate3d(var(--float-x, 0px), var(--float-y, 0px), 45px); animation: none; }
+    .zero-gravity .service { transform: translate3d(var(--float-x, 0px), var(--float-y, 0px), 0); }
+    .zero-gravity .project-card.is-grabbed, .zero-gravity .service.is-grabbed { cursor: grabbing; user-select: none; }
     .project-card small { display: block; color: #aab8b3; font-size: .69rem; }
     .project-card strong { display: block; font-size: .83rem; }
-    .project-card .mini-icon { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, #a5f2d9, #77cad5); color: #09121c; font-weight: 900; }
+    .project-card .mini-icon { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(135deg, #6ec1ee, #ffe07a); color: #24140e; font-weight: 900; }
     .project-card.one { top: 28px; left: 0; }
     .project-card.two { right: 0; bottom: 45px; }
-    .project-card.two .mini-icon { background: #d3f0d7; }
+    .project-card.two .mini-icon { background: #ffe07a; }
     .project-card.two { animation-delay: -3s; }
     @keyframes mark-float {
       0%, 100% { translate: 0 0; }
@@ -101,7 +106,7 @@
     .hero-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 20px; margin-top: 58px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.13); color: #a6afbd; font-size: .78rem; }
     .hero-bottom strong { color: white; font-weight: 650; }
 
-    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-bottom: 1px solid var(--line); background: linear-gradient(105deg, rgba(44,153,214,.2), rgba(60,27,18,.8) 52%, rgba(255,224,122,.12)); }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-bottom: 1px solid var(--line); background: linear-gradient(105deg, rgba(110,193,238,.2), rgba(60,27,18,.8) 52%, rgba(255,224,122,.12)); }
     .trust-item { display: flex; min-height: 92px; align-items: center; justify-content: center; gap: 12px; padding: 18px; border-right: 1px solid var(--line); }
     .trust-item:last-child { border-right: 0; }
     .trust-item b { font-size: .94rem; }
@@ -112,9 +117,10 @@
     .services-intro .section-heading { margin-bottom: 35px; }
     .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .service { position: relative; min-height: 255px; display: flex; flex-direction: column; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(20, 29, 42, .94), rgba(13, 19, 29, .96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.035); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; transform-style: preserve-3d; }
-    .service:hover { transform: perspective(900px) translateY(-7px) rotateX(1deg) rotateY(-1deg); border-color: rgba(154, 240, 214, .42); box-shadow: 0 25px 55px rgba(0,0,0,.34), 0 0 30px rgba(91, 220, 194, .06); }
+    .service:hover { transform: perspective(900px) translateY(-7px) rotateX(1deg) rotateY(-1deg); border-color: rgba(110,193,238,.5); box-shadow: 0 25px 55px rgba(0,0,0,.34), 0 0 30px rgba(110,193,238,.1); }
+    .zero-gravity .service:hover { transform: perspective(900px) translate3d(var(--float-x, 0px), var(--float-y, 0px), 0) rotateX(1deg) rotateY(-1deg); }
     .service-top { display: flex; justify-content: space-between; align-items: center; color: #8e9bb0; font-size: .7rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
-    .service-icon { width: 45px; height: 45px; display: grid; place-items: center; margin: 18px 0 15px; border: 1px solid rgba(154, 240, 214, .13); border-radius: 14px; background: linear-gradient(145deg, rgba(154, 240, 214, .13), rgba(125, 150, 255, .1)); color: var(--cyan); font-size: 1.2rem; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .service-icon { width: 45px; height: 45px; display: grid; place-items: center; margin: 18px 0 15px; border: 1px solid rgba(110,193,238,.2); border-radius: 14px; background: linear-gradient(145deg, rgba(110,193,238,.16), rgba(255,224,122,.1)); color: var(--cyan); font-size: 1.2rem; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
     .service:nth-child(2) .service-icon, .service:nth-child(5) .service-icon { background: rgba(83, 211, 227, .11); color: #72e0e5; }
     .service:nth-child(3) .service-icon, .service:nth-child(6) .service-icon { background: rgba(192, 154, 255, .12); color: #c09aff; }
     .service h3 { margin: 0 0 8px; font-size: 1.17rem; letter-spacing: -.025em; }
@@ -122,7 +128,7 @@
     .service .service-link { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 24px; color: #c3ccda; font-size: .78rem; font-weight: 720; }
     .service-link span:last-child { color: var(--cyan); font-size: 1rem; }
 
-    .approach { background: linear-gradient(115deg, rgba(44,153,214,.17), rgba(18,13,11,.97) 38%, rgba(18,13,11,.97) 66%, rgba(60,27,18,.68)); }
+    .approach { background: linear-gradient(115deg, rgba(110,193,238,.17), rgba(18,13,11,.97) 38%, rgba(18,13,11,.97) 66%, rgba(60,27,18,.68)); }
     .approach-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 80px; }
     .approach .section-heading { position: sticky; top: 110px; }
     .steps { border-top: 1px solid var(--line); }
@@ -289,6 +295,7 @@
               <a class="button outline" href="#contact">Tell us your idea <span class="arrow">↗</span></a>
             </div>
             <div class="hero-note"><b>✳</b> Clear communication. Thoughtful design. Built for your next chapter.</div>
+            <div class="hero-note" id="gravity-hint" hidden><b>✦</b> Zero gravity: move to push, drag to grab, release to throw.</div>
           </div>
           <div class="showcase" aria-label="Nexzon digital studio preview">
             <div class="showcase-glow"></div>
@@ -555,6 +562,7 @@
       const showcase = document.querySelector(".showcase");
       const showcaseLogo = document.querySelector(".showcase-logo");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(pointer: fine)");
       if (!reduceMotion.matches) {
         showcase.addEventListener("pointermove", (event) => {
           if (event.pointerType !== "mouse") return;
@@ -568,6 +576,124 @@
           showcaseLogo.style.setProperty("--tilt-x", "0deg");
           showcaseLogo.style.setProperty("--tilt-y", "0deg");
         });
+      }
+
+      if (!reduceMotion.matches && finePointer.matches) {
+        const gravityHint = document.querySelector("#gravity-hint");
+        const floaters = Array.from(document.querySelectorAll(".project-card, .service"));
+        const bodies = floaters.map((element, index) => {
+          return {
+            element,
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            phase: index * 1.7,
+            limit: element.classList.contains("service") ? 34 : 76,
+            radius: element.classList.contains("service") ? 150 : 220,
+            grabbed: false,
+            pointerId: null,
+            previousX: 0,
+            previousY: 0,
+            previousTime: 0
+          };
+        });
+        let pointerX = -10000;
+        let pointerY = -10000;
+        let previousFrame = 0;
+        document.body.classList.add("zero-gravity");
+        gravityHint.hidden = false;
+
+        for (const body of bodies) {
+          body.element.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "mouse" || event.button !== 0 ||
+              event.target.closest("a, button, input, select, textarea, summary")) return;
+            body.grabbed = true;
+            body.pointerId = event.pointerId;
+            body.previousX = event.clientX;
+            body.previousY = event.clientY;
+            body.previousTime = event.timeStamp;
+            body.element.classList.add("is-grabbed");
+            body.element.setPointerCapture(event.pointerId);
+            event.preventDefault();
+          });
+
+          body.element.addEventListener("pointerup", (event) => {
+            if (!body.grabbed || body.pointerId !== event.pointerId) return;
+            body.grabbed = false;
+            body.pointerId = null;
+            body.element.classList.remove("is-grabbed");
+          });
+
+          body.element.addEventListener("pointercancel", () => {
+            body.grabbed = false;
+            body.pointerId = null;
+            body.vx = 0;
+            body.vy = 0;
+            body.element.classList.remove("is-grabbed");
+          });
+        }
+
+        window.addEventListener("pointermove", (event) => {
+          if (event.pointerType !== "mouse") return;
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          for (const body of bodies) {
+            if (body.grabbed && body.pointerId === event.pointerId) {
+              const elapsed = Math.max(8, event.timeStamp - body.previousTime);
+              const dx = event.clientX - body.previousX;
+              const dy = event.clientY - body.previousY;
+              body.x = Math.max(-body.limit, Math.min(body.limit, body.x + dx));
+              body.y = Math.max(-body.limit, Math.min(body.limit, body.y + dy));
+              body.vx = Math.max(-14, Math.min(14, (dx / elapsed) * 16.67));
+              body.vy = Math.max(-14, Math.min(14, (dy / elapsed) * 16.67));
+              body.previousX = event.clientX;
+              body.previousY = event.clientY;
+              body.previousTime = event.timeStamp;
+              continue;
+            }
+            if (body.grabbed) continue;
+
+            const bounds = body.element.getBoundingClientRect();
+            const dx = bounds.left + bounds.width / 2 - pointerX;
+            const dy = bounds.top + bounds.height / 2 - pointerY;
+            const distance = Math.hypot(dx, dy);
+            if (distance > 0 && distance < body.radius) {
+              const push = (1 - distance / body.radius) * 1.5;
+              body.vx += (dx / distance) * push;
+              body.vy += (dy / distance) * push;
+            }
+          }
+        });
+
+        function floatFrame(time) {
+          const delta = Math.min(2, previousFrame ? (time - previousFrame) / 16.67 : 1);
+          previousFrame = time;
+          for (const body of bodies) {
+            if (!body.grabbed) {
+              body.vx += Math.sin(time * .00055 + body.phase) * .00008 * delta;
+              body.vy += Math.cos(time * .0007 + body.phase) * .00008 * delta;
+              body.vx *= Math.pow(.992, delta);
+              body.vy *= Math.pow(.992, delta);
+              body.x += body.vx * delta;
+              body.y += body.vy * delta;
+
+              if (Math.abs(body.x) > body.limit) {
+                body.x = Math.sign(body.x) * body.limit;
+                body.vx *= -.55;
+              }
+              if (Math.abs(body.y) > body.limit) {
+                body.y = Math.sign(body.y) * body.limit;
+                body.vy *= -.55;
+              }
+            }
+            body.element.style.setProperty("--float-x", `${body.x.toFixed(2)}px`);
+            body.element.style.setProperty("--float-y", `${body.y.toFixed(2)}px`);
+          }
+          window.requestAnimationFrame(floatFrame);
+        }
+
+        window.requestAnimationFrame(floatFrame);
       }
 
       const panel = document.querySelector("#chat-panel");
